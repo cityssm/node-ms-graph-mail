@@ -37,12 +37,12 @@
     "@azure/identity": "^4.13.1",
     "@microsoft/microsoft-graph-client": "^3.0.7",
     "mime-types": "^3.0.2",
-    "odata-query": "^8.0.7"
+    "odata-query": "^8.1.0"
   },
   "devDependencies": {
     "@types/mime-types": "^3.0.1",
-    "@types/node": "^25.6.0",
-    "eslint-config-cityssm": "^40.0.1",
+    "@types/node": "^25.9.1",
+    "eslint-config-cityssm": "^40.1.0",
     "prettier-config-cityssm": "^2.1.2"
   }
 }
