@@ -30,7 +30,8 @@
   ],
   "scripts": {
     "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --test test/test.js",
-    "test": "node --test test/test.js"
+    "test": "node --test test/test.js",
+    "test:ssm": "node --test test/ssm.test.js"
   },
   "dependencies": {
     "@azure/identity": "^4.13.1",

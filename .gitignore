@@ -3,5 +3,6 @@ node_modules/
 
 test/config.*
 test/data/
+test/ssm.*
 
 .tsbuildinfo
