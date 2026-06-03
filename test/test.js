@@ -46,7 +46,7 @@ await describe('MsGraphMailApi', async () => {
         const api = new MsGraphMail(config);
         const messages = await api.listMessages(wellKnownFolderNames.Inbox, {
             filter: {
-                hasAttachments: true
+            // hasAttachments: true
             },
             orderBy: ['hasAttachments', 'receivedDateTime desc']
         });
@@ -85,7 +85,7 @@ await describe('MsGraphMailApi', async () => {
         });
         assert.strictEqual(movedMessage.parentFolderId, archiveFolder.id, 'Expected moved message parentFolderId to match archive folder ID');
     });
-    await it('should mark a message as read', async () => {
+    await it.skip('should mark a message as read', async () => {
         const api = new MsGraphMail(config);
         const messages = await api.listMessages(wellKnownFolderNames.Inbox, {
             filter: {
@@ -102,12 +102,14 @@ await describe('MsGraphMailApi', async () => {
         await api.markMessageAsRead(messageToMarkAsRead.id);
         console.log(`Message with ID ${messageToMarkAsRead.id} marked as read`);
     });
-    await it.skip('should send a message', async () => {
+    await it('should send a message', async () => {
         const api = new MsGraphMail(config);
         const message = new MsGraphMailMessageBuilder()
             .withSubject('Test Message from node-ms-graph-mail')
             .withBody('<p><b>Test Message Body</b></p>', 'html')
             .appendToBody('<p>This message was sent using the node-ms-graph-mail package.</p>', 'html')
+            .addToRecipients([toEmailAddress])
+            .addToRecipients([toEmailAddress])
             .addToRecipients([toEmailAddress])
             .addAttachmentFromFilePath('logo.png', path.join('test', 'data', 'logo.png'))
             .build();

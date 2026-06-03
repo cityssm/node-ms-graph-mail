@@ -2,14 +2,14 @@ import fs from 'node:fs';
 import { contentType as getContentType } from 'mime-types';
 export default class MsGraphMailMessageBuilder {
     #attachments = [];
-    #bccRecipients = [];
+    #bccRecipients = new Set();
     #body = {
         content: '',
         contentType: 'text'
     };
-    #ccRecipients = [];
+    #ccRecipients = new Set();
     #subject = '';
-    #toRecipients = [];
+    #toRecipients = new Set();
     addAttachmentFromBytes(name, contentBytes, contentType) {
         let attachmentContentType = contentType;
         attachmentContentType ??= getContentType(name);
@@ -34,11 +34,14 @@ export default class MsGraphMailMessageBuilder {
         return this.addAttachmentFromBytes(name, contentBytes, contentType);
     }
     addBccRecipient(emailAddress) {
+        if (hasEmailAddress(this.#bccRecipients, emailAddress)) {
+            return this;
+        }
         if (typeof emailAddress === 'string') {
-            this.#bccRecipients.push({ emailAddress: { address: emailAddress } });
+            this.#bccRecipients.add({ emailAddress: { address: emailAddress } });
         }
         else {
-            this.#bccRecipients.push({ emailAddress });
+            this.#bccRecipients.add({ emailAddress });
         }
         return this;
     }
@@ -49,11 +52,14 @@ export default class MsGraphMailMessageBuilder {
         return this;
     }
     addCcRecipient(emailAddress) {
+        if (hasEmailAddress(this.#ccRecipients, emailAddress)) {
+            return this;
+        }
         if (typeof emailAddress === 'string') {
-            this.#ccRecipients.push({ emailAddress: { address: emailAddress } });
+            this.#ccRecipients.add({ emailAddress: { address: emailAddress } });
         }
         else {
-            this.#ccRecipients.push({ emailAddress });
+            this.#ccRecipients.add({ emailAddress });
         }
         return this;
     }
@@ -64,11 +70,14 @@ export default class MsGraphMailMessageBuilder {
         return this;
     }
     addToRecipient(emailAddress) {
+        if (hasEmailAddress(this.#toRecipients, emailAddress)) {
+            return this;
+        }
         if (typeof emailAddress === 'string') {
-            this.#toRecipients.push({ emailAddress: { address: emailAddress } });
+            this.#toRecipients.add({ emailAddress: { address: emailAddress } });
         }
         else {
-            this.#toRecipients.push({ emailAddress });
+            this.#toRecipients.add({ emailAddress });
         }
         return this;
     }
@@ -89,9 +98,9 @@ export default class MsGraphMailMessageBuilder {
         const message = {
             subject: this.#subject,
             body: this.#body,
-            toRecipients: this.#toRecipients,
-            bccRecipients: this.#bccRecipients.length > 0 ? this.#bccRecipients : undefined,
-            ccRecipients: this.#ccRecipients.length > 0 ? this.#ccRecipients : undefined,
+            toRecipients: [...this.#toRecipients],
+            bccRecipients: [...this.#bccRecipients],
+            ccRecipients: [...this.#ccRecipients],
             attachments: this.#attachments.length > 0 ? this.#attachments : undefined
         };
         return message;
@@ -107,4 +116,14 @@ export default class MsGraphMailMessageBuilder {
         this.#subject = subject;
         return this;
     }
+}
+function hasEmailAddress(emailList, emailAddress) {
+    const email = typeof emailAddress === 'string' ? { address: emailAddress } : emailAddress;
+    for (const recipient of emailList) {
+        if (recipient.emailAddress.address.toLowerCase() ===
+            email.address.toLowerCase()) {
+            return true;
+        }
+    }
+    return false;
 }

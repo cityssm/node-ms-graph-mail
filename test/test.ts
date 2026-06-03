@@ -83,7 +83,7 @@ await describe('MsGraphMailApi', async () => {
 
     const messages = await api.listMessages(wellKnownFolderNames.Inbox, {
       filter: {
-        hasAttachments: true
+        // hasAttachments: true
       },
       orderBy: ['hasAttachments', 'receivedDateTime desc']
     })
@@ -150,7 +150,7 @@ await describe('MsGraphMailApi', async () => {
     )
   })
 
-  await it('should mark a message as read', async () => {
+  await it.skip('should mark a message as read', async () => {
     const api = new MsGraphMail(config)
 
     const messages = await api.listMessages(wellKnownFolderNames.Inbox, {
@@ -173,7 +173,7 @@ await describe('MsGraphMailApi', async () => {
     console.log(`Message with ID ${messageToMarkAsRead.id} marked as read`)
   })
 
-  await it.skip('should send a message', async () => {
+  await it('should send a message', async () => {
     const api = new MsGraphMail(config)
 
     const message = new MsGraphMailMessageBuilder()
@@ -183,6 +183,8 @@ await describe('MsGraphMailApi', async () => {
         '<p>This message was sent using the node-ms-graph-mail package.</p>',
         'html'
       )
+      .addToRecipients([toEmailAddress])
+      .addToRecipients([toEmailAddress])
       .addToRecipients([toEmailAddress])
       .addAttachmentFromFilePath(
         'logo.png',

@@ -13,18 +13,18 @@ import type {
 export default class MsGraphMailMessageBuilder {
   readonly #attachments: MsGraphMailSendableAttachment[] = []
 
-  readonly #bccRecipients: MsGraphMailRecipient[] = []
+  readonly #bccRecipients = new Set<MsGraphMailRecipient>()
 
   #body: MsGraphMailMessageBody = {
     content: '',
     contentType: 'text'
   }
 
-  readonly #ccRecipients: MsGraphMailRecipient[] = []
+  readonly #ccRecipients = new Set<MsGraphMailRecipient>()
 
   #subject = ''
 
-  readonly #toRecipients: MsGraphMailRecipient[] = []
+  readonly #toRecipients = new Set<MsGraphMailRecipient>()
 
   addAttachmentFromBytes(
     name: string,
@@ -69,10 +69,14 @@ export default class MsGraphMailMessageBuilder {
   }
 
   addBccRecipient(emailAddress: MsGraphMailEmailAddress | string): this {
+    if (hasEmailAddress(this.#bccRecipients, emailAddress)) {
+      return this
+    }
+
     if (typeof emailAddress === 'string') {
-      this.#bccRecipients.push({ emailAddress: { address: emailAddress } })
+      this.#bccRecipients.add({ emailAddress: { address: emailAddress } })
     } else {
-      this.#bccRecipients.push({ emailAddress })
+      this.#bccRecipients.add({ emailAddress })
     }
 
     return this
@@ -89,10 +93,14 @@ export default class MsGraphMailMessageBuilder {
   }
 
   addCcRecipient(emailAddress: MsGraphMailEmailAddress | string): this {
+    if (hasEmailAddress(this.#ccRecipients, emailAddress)) {
+      return this
+    }
+
     if (typeof emailAddress === 'string') {
-      this.#ccRecipients.push({ emailAddress: { address: emailAddress } })
+      this.#ccRecipients.add({ emailAddress: { address: emailAddress } })
     } else {
-      this.#ccRecipients.push({ emailAddress })
+      this.#ccRecipients.add({ emailAddress })
     }
 
     return this
@@ -109,10 +117,14 @@ export default class MsGraphMailMessageBuilder {
   }
 
   addToRecipient(emailAddress: MsGraphMailEmailAddress | string): this {
+    if (hasEmailAddress(this.#toRecipients, emailAddress)) {
+      return this
+    }
+
     if (typeof emailAddress === 'string') {
-      this.#toRecipients.push({ emailAddress: { address: emailAddress } })
+      this.#toRecipients.add({ emailAddress: { address: emailAddress } })
     } else {
-      this.#toRecipients.push({ emailAddress })
+      this.#toRecipients.add({ emailAddress })
     }
 
     return this
@@ -146,13 +158,11 @@ export default class MsGraphMailMessageBuilder {
 
       body: this.#body,
 
-      toRecipients: this.#toRecipients,
+      toRecipients: [...this.#toRecipients],
 
-      bccRecipients:
-        this.#bccRecipients.length > 0 ? this.#bccRecipients : undefined,
+      bccRecipients: [...this.#bccRecipients],
 
-      ccRecipients:
-        this.#ccRecipients.length > 0 ? this.#ccRecipients : undefined,
+      ccRecipients: [...this.#ccRecipients],
 
       attachments: this.#attachments.length > 0 ? this.#attachments : undefined
     }
@@ -173,4 +183,23 @@ export default class MsGraphMailMessageBuilder {
     this.#subject = subject
     return this
   }
+}
+
+function hasEmailAddress(
+  emailList: Set<MsGraphMailRecipient>,
+  emailAddress: MsGraphMailEmailAddress | string
+): boolean {
+  const email =
+    typeof emailAddress === 'string' ? { address: emailAddress } : emailAddress
+
+  for (const recipient of emailList) {
+    if (
+      recipient.emailAddress.address.toLowerCase() ===
+      email.address.toLowerCase()
+    ) {
+      return true
+    }
+  }
+
+  return false
 }
