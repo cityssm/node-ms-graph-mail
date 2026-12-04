@@ -3,7 +3,7 @@
 [![DeepSource](https://app.deepsource.com/gh/cityssm/node-ms-graph-mail.svg/?label=active+issues&show_trend=true&token=KkSuPUghHqeLWICUprgijw-o)](https://app.deepsource.com/gh/cityssm/node-ms-graph-mail/)
 
 Wrappers around the Microsoft Graph API
-to add response types to the Mail-related queries.
+to add response types to the Mail, Calendar, and Event related queries.
 
 ## Installation
 
@@ -46,50 +46,50 @@ await api.sendMessage(messageToSend)
 
 👍 It is recommended to use this package with Typescript to get usage hints.
 
-### Folder Functions
+### Mail Folder Functions
 
 ```typescript
 async function listMailFolders(
-  options?: MsGraphMailApiOptions<MsGraphMailFolder>
+  options?: MsGraphOdataQueryOptions<MsGraphMailFolder>
 ): Promise<MsGraphMailFolder[]> {}
 
 async function getMailFolderByDisplayName(
   displayName: string,
-  options?: Pick<MsGraphMailApiOptions<MsGraphMailFolder>, 'select'>
+  options?: Pick<MsGraphOdataQueryOptions<MsGraphMailFolder>, 'select'>
 ): Promise<MsGraphMailFolder | undefined> {}
 
 async function getArchiveFolder(
-  options?: Pick<MsGraphMailApiOptions<MsGraphMailFolder>, 'select'>
+  options?: Pick<MsGraphOdataQueryOptions<MsGraphMailFolder>, 'select'>
 ): Promise<MsGraphMailFolder> {}
 
 async function getInboxFolder(
-  options?: Pick<MsGraphMailApiOptions<MsGraphMailFolder>, 'select'>
+  options?: Pick<MsGraphOdataQueryOptions<MsGraphMailFolder>, 'select'>
 ): Promise<MsGraphMailFolder> {}
 
 async function getOutboxFolder(
-  options?: Pick<MsGraphMailApiOptions<MsGraphMailFolder>, 'select'>
+  options?: Pick<MsGraphOdataQueryOptions<MsGraphMailFolder>, 'select'>
 ): Promise<MsGraphMailFolder> {}
 
 async function getSentItemsFolder(
-  options?: Pick<MsGraphMailApiOptions<MsGraphMailFolder>, 'select'>
+  options?: Pick<MsGraphOdataQueryOptions<MsGraphMailFolder>, 'select'>
 ): Promise<MsGraphMailFolder> {}
 ```
 
-### Message Functions
+### Mail Message Functions
 
 ```typescript
 async function listMessages(
   folderIdOrWellKnownFolderName: string,
-  options?: MsGraphMailApiOptions<MsGraphMailMessage>
+  options?: MsGraphOdataQueryOptions<MsGraphMailMessage>
 ): Promise<MsGraphMailMessage[]> {}
 
 async function listMessageAttachments(
   messageId: string,
-  options?: MsGraphMailApiOptions<MsGraphMailAttachment>
+  options?: MsGraphOdataQueryOptions<MsGraphMailAttachment>
 ): Promise<MsGraphMailAttachment[]> {}
 ```
 
-### Message Move Functions
+### Mail Message Move Functions
 
 ```typescript
 async function archiveMessage(messageId: string): Promise<MsGraphMailMessage> {}
@@ -100,7 +100,7 @@ async function moveMessage(
 ): Promise<MsGraphMailMessage> {}
 ```
 
-### Message Send Functions
+### Mail Message Send Functions
 
 ```typescript
 async function sendMessage(
@@ -108,10 +108,51 @@ async function sendMessage(
 ): Promise<void> {}
 ```
 
-### Message Update Functions
+### Mail Message Update Functions
 
 ```typescript
 async function markMessageAsRead(messageId: string): Promise<void> {}
+```
+
+### Calendar Functions
+
+```typescript
+async function listCalendars(
+  options?: MsGraphOdataQueryOptions<MsGraphCalendar>
+): Promise<MsGraphCalendar[]> {}
+
+async function getDefaultCalendar(): Promise<MsGraphCalendar> {}
+```
+
+### Calendar Event Functions
+
+```typescript
+async function createEvent(
+  event: MsGraphCreatableEvent
+): Promise<MsGraphEvent> {}
+
+async function createEventOnCalendar(
+  calendarId: string,
+  event: MsGraphCreatableEvent
+): Promise<MsGraphEvent> {}
+
+async function deleteAndPurgeEvent(eventId: string): Promise<void> {}
+
+async function deleteEvent(eventId: string): Promise<void> {}
+
+async function deleteEventOnCalendar(
+  calendarId: string,
+  eventId: string
+): Promise<void> {}
+
+async function listEvents(
+  options?: MsGraphOdataQueryOptions<MsGraphEvent>
+): Promise<MsGraphEvent[]> {}
+
+async function listEventsOnCalendar(
+  calendarId: string,
+  options?: MsGraphOdataQueryOptions<MsGraphEvent>
+): Promise<MsGraphEvent[]> {}
 ```
 
 ## Related Projects

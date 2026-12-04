@@ -1,7 +1,13 @@
-export declare const wellKnownFolderNames: {
-    readonly Archive: "Archive";
-    readonly Inbox: "Inbox";
-    readonly Outbox: "Outbox";
-    readonly SentItems: "SentItems";
+import type { MsGraphDateTimeTimeZone } from './types.js';
+export declare const commonTimeZones: {
+    utc: string;
+    central: string;
+    eastern: string;
+    mountain: string;
+    pacific: string;
+    uk: string;
+    india: string;
+    japan: string;
+    australia: string;
 };
-export type WellKnownFolderName = (typeof wellKnownFolderNames)[keyof typeof wellKnownFolderNames];
+export declare function dateToDateTimeTimeZone(date: Date, timeZone?: string): MsGraphDateTimeTimeZone;

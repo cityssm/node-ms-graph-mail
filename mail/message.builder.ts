@@ -2,27 +2,21 @@ import fs from 'node:fs'
 
 import { contentType as getContentType } from 'mime-types'
 
+import Builder from '../builder.js'
+import type { MsGraphEmailAddress } from '../types.js'
+
 import type {
-  MsGraphMailEmailAddress,
-  MsGraphMailMessageBody,
   MsGraphMailRecipient,
   MsGraphMailSendableAttachment,
   MsGraphMailSendableMessage
-} from './types.js'
+} from './mail.types.js'
 
-export default class MsGraphMailMessageBuilder {
+export default class MsGraphMailMessageBuilder extends Builder {
   readonly #attachments: MsGraphMailSendableAttachment[] = []
 
   readonly #bccRecipients = new Set<MsGraphMailRecipient>()
 
-  #body: MsGraphMailMessageBody = {
-    content: '',
-    contentType: 'text'
-  }
-
   readonly #ccRecipients = new Set<MsGraphMailRecipient>()
-
-  #subject = ''
 
   readonly #toRecipients = new Set<MsGraphMailRecipient>()
 
@@ -67,7 +61,7 @@ export default class MsGraphMailMessageBuilder {
     return this.addAttachmentFromBytes(name, contentBytes, contentType)
   }
 
-  addBccRecipient(emailAddress: MsGraphMailEmailAddress | string): this {
+  addBccRecipient(emailAddress: MsGraphEmailAddress | string): this {
     if (hasEmailAddress(this.#bccRecipients, emailAddress)) {
       return this
     }
@@ -81,9 +75,7 @@ export default class MsGraphMailMessageBuilder {
     return this
   }
 
-  addBccRecipients(
-    emailAddresses: Array<MsGraphMailEmailAddress | string>
-  ): this {
+  addBccRecipients(emailAddresses: Array<MsGraphEmailAddress | string>): this {
     for (const emailAddress of emailAddresses) {
       this.addBccRecipient(emailAddress)
     }
@@ -91,7 +83,7 @@ export default class MsGraphMailMessageBuilder {
     return this
   }
 
-  addCcRecipient(emailAddress: MsGraphMailEmailAddress | string): this {
+  addCcRecipient(emailAddress: MsGraphEmailAddress | string): this {
     if (hasEmailAddress(this.#ccRecipients, emailAddress)) {
       return this
     }
@@ -105,9 +97,7 @@ export default class MsGraphMailMessageBuilder {
     return this
   }
 
-  addCcRecipients(
-    emailAddresses: Array<MsGraphMailEmailAddress | string>
-  ): this {
+  addCcRecipients(emailAddresses: Array<MsGraphEmailAddress | string>): this {
     for (const emailAddress of emailAddresses) {
       this.addCcRecipient(emailAddress)
     }
@@ -115,7 +105,7 @@ export default class MsGraphMailMessageBuilder {
     return this
   }
 
-  addToRecipient(emailAddress: MsGraphMailEmailAddress | string): this {
+  addToRecipient(emailAddress: MsGraphEmailAddress | string): this {
     if (hasEmailAddress(this.#toRecipients, emailAddress)) {
       return this
     }
@@ -129,9 +119,7 @@ export default class MsGraphMailMessageBuilder {
     return this
   }
 
-  addToRecipients(
-    emailAddresses: Array<MsGraphMailEmailAddress | string>
-  ): this {
+  addToRecipients(emailAddresses: Array<MsGraphEmailAddress | string>): this {
     for (const emailAddress of emailAddresses) {
       this.addToRecipient(emailAddress)
     }
@@ -139,23 +127,9 @@ export default class MsGraphMailMessageBuilder {
     return this
   }
 
-  appendToBody(content: string, contentType: 'html' | 'text' = 'text'): this {
-    if (this.#body.contentType !== contentType) {
-      throw new Error(
-        `Cannot append content of type ${contentType} to body with content type ${this.#body.contentType}`
-      )
-    }
-
-    this.#body.content += content
-
-    return this
-  }
-
   build(): MsGraphMailSendableMessage {
     const message: MsGraphMailSendableMessage = {
-      subject: this.#subject,
-
-      body: this.#body,
+      ...super.build(),
 
       toRecipients: [...this.#toRecipients],
 
@@ -168,25 +142,11 @@ export default class MsGraphMailMessageBuilder {
 
     return message
   }
-
-  withBody(content: string, contentType: 'html' | 'text' = 'text'): this {
-    this.#body = {
-      content,
-      contentType
-    }
-
-    return this
-  }
-
-  withSubject(subject: string): this {
-    this.#subject = subject
-    return this
-  }
 }
 
 function hasEmailAddress(
   emailList: Set<MsGraphMailRecipient>,
-  emailAddress: MsGraphMailEmailAddress | string
+  emailAddress: MsGraphEmailAddress | string
 ): boolean {
   const email =
     typeof emailAddress === 'string' ? { address: emailAddress } : emailAddress

@@ -1,3 +1,5 @@
+/* eslint-disable sonarjs/assertions-in-tests */
+/* eslint-disable node-test/no-skip-test */
 /* eslint-disable node-test/no-async-describe */
 /* eslint-disable no-console */
 import assert from 'node:assert';
@@ -7,7 +9,7 @@ import { describe, it } from 'node:test';
 import MsGraphMail, { MsGraphMailMessageBuilder, wellKnownFolderNames } from '../index.js';
 // eslint-disable-next-line node-test/no-import-test-files
 import { config, toEmailAddress } from './config.js';
-await describe('MsGraphMailApi', async () => {
+await describe('MsGraphMailApi - Mail', async () => {
     await it('should list mail folders', async () => {
         const api = new MsGraphMail(config);
         const mailFolders = await api.listMailFolders();

@@ -1,14 +1,10 @@
 import fs from 'node:fs';
 import { contentType as getContentType } from 'mime-types';
-export default class MsGraphMailMessageBuilder {
+import Builder from '../builder.js';
+export default class MsGraphMailMessageBuilder extends Builder {
     #attachments = [];
     #bccRecipients = new Set();
-    #body = {
-        content: '',
-        contentType: 'text'
-    };
     #ccRecipients = new Set();
-    #subject = '';
     #toRecipients = new Set();
     addAttachmentFromBytes(name, contentBytes, contentType) {
         let attachmentContentType = contentType;
@@ -77,34 +73,15 @@ export default class MsGraphMailMessageBuilder {
         }
         return this;
     }
-    appendToBody(content, contentType = 'text') {
-        if (this.#body.contentType !== contentType) {
-            throw new Error(`Cannot append content of type ${contentType} to body with content type ${this.#body.contentType}`);
-        }
-        this.#body.content += content;
-        return this;
-    }
     build() {
         const message = {
-            subject: this.#subject,
-            body: this.#body,
+            ...super.build(),
             toRecipients: [...this.#toRecipients],
             bccRecipients: [...this.#bccRecipients],
             ccRecipients: [...this.#ccRecipients],
             attachments: this.#attachments.length > 0 ? this.#attachments : undefined
         };
         return message;
-    }
-    withBody(content, contentType = 'text') {
-        this.#body = {
-            content,
-            contentType
-        };
-        return this;
-    }
-    withSubject(subject) {
-        this.#subject = subject;
-        return this;
     }
 }
 function hasEmailAddress(emailList, emailAddress) {
