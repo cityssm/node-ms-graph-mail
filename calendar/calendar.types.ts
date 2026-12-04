@@ -236,11 +236,19 @@ export type MsGraphEventAttendee = {
   type: string
 }
 
-export type MsGraphCreatableEvent = Partial<MsGraphEvent> & {
+export type MsGraphCreatableEvent = Omit<
+  Partial<MsGraphEvent>,
+  'location' | 'locations'
+> & {
   subject: MsGraphEvent['subject']
   body: MsGraphEvent['body']
   start: MsGraphEvent['start']
+
+  location?: Partial<MsGraphEvent['location']>
+  locations?: Partial<MsGraphEvent['locations']>
 }
+
+export type MsGraphUpdatableEvent = Omit<Partial<MsGraphCreatableEvent>, 'id' | 'transactionId'>
 
 export type MsGraphSyncEvent = MsGraphCreatableEvent & {
   transactionId: NonNullable<MsGraphEvent['transactionId']>

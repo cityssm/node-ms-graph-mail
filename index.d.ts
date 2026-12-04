@@ -1,4 +1,4 @@
-import type { MsGraphCalendar, MsGraphCreatableEvent, MsGraphEvent, MsGraphSyncEvent } from './calendar/calendar.types.js';
+import type { MsGraphCalendar, MsGraphCreatableEvent, MsGraphEvent, MsGraphSyncEvent, MsGraphUpdatableEvent } from './calendar/calendar.types.js';
 import type { MsGraphMailAttachment, MsGraphMailFolder, MsGraphMailMessage, MsGraphMailSendableMessage } from './mail/mail.types.js';
 import type { MsGraphMailApiConfig, MsGraphOdataQueryOptions } from './types.js';
 /**
@@ -193,7 +193,7 @@ export default class MsGraphMailApi {
      * @returns A promise that resolves to the updated event object.
      * @throws {Error} Will throw an error if the API request fails or if the response is not in the expected format.
      */
-    updateEvent(eventId: string, event: Partial<Omit<MsGraphEvent, 'id' | 'transactionId'>>): Promise<MsGraphEvent>;
+    updateEvent(eventId: string, event: MsGraphUpdatableEvent): Promise<MsGraphEvent>;
     /**
      * Updates an existing event with the specified properties.
      * @see {@link https://learn.microsoft.com/en-us/graph/api/event-update?view=graph-rest-1.0}
@@ -203,9 +203,9 @@ export default class MsGraphMailApi {
      * @returns A promise that resolves to the updated event object.
      * @throws {Error} Will throw an error if the API request fails or if the response is not in the expected format.
      */
-    updateEventOnCalendar(calendarId: string, eventId: string, event: Partial<Omit<MsGraphEvent, 'id' | 'transactionId'>>): Promise<MsGraphEvent>;
+    updateEventOnCalendar(calendarId: string, eventId: string, event: MsGraphUpdatableEvent): Promise<MsGraphEvent>;
 }
-export type { MsGraphCalendar, MsGraphCalendarColor, MsGraphCalendarOnlineMeetingProvider, MsGraphEvent, MsGraphEventAttendee, MsGraphEventDayOfWeek, MsGraphEventLocation, MsGraphEventResponseStatus } from './calendar/calendar.types.js';
+export type { MsGraphCalendar, MsGraphCalendarColor, MsGraphCalendarOnlineMeetingProvider, MsGraphCreatableEvent, MsGraphEvent, MsGraphEventAttendee, MsGraphEventDayOfWeek, MsGraphEventImportance, MsGraphEventLocation, MsGraphEventResponseStatus, MsGraphSyncEvent, MsGraphUpdatableEvent } from './calendar/calendar.types.js';
 export { default as MsGraphEventBuilder } from './calendar/event.builder.js';
 export { commonTimeZones, dateToDateTimeTimeZone } from './helpers.js';
 export { wellKnownFolderNames } from './mail/mail.helpers.js';

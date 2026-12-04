@@ -6,10 +6,11 @@ import assert from 'node:assert'
 import { describe, it } from 'node:test'
 import { setTimeout } from 'node:timers/promises'
 
-import { type MsGraphSyncEvent } from '../calendar/calendar.types.js'
-import MsGraphEventBuilder from '../calendar/event.builder.js'
-import { commonTimeZones, dateToDateTimeTimeZone } from '../helpers.js'
-import MsGraphMail from '../index.js'
+import MsGraphMail, {
+  type MsGraphSyncEvent,
+  commonTimeZones,
+  MsGraphEventBuilder
+} from '../index.js'
 
 // eslint-disable-next-line node-test/no-import-test-files
 import { config } from './config.js'
@@ -114,7 +115,8 @@ await describe('MsGraphMailApi - Calendar', async () => {
   await it('should sync an event list', async () => {
     const api = new MsGraphMail(config)
 
-    const now = new Date()
+    const startDate = new Date()
+    const endDate = new Date(startDate.getTime() + 60 * 60 * 1000) // 1 hour later
 
     const events: MsGraphSyncEvent[] = []
 
@@ -123,19 +125,17 @@ await describe('MsGraphMailApi - Calendar', async () => {
       transactionIndex < 5;
       transactionIndex += 1
     ) {
-      events.push({
-        transactionId: `test-transaction-id-${transactionIndex}`,
-
-        end: dateToDateTimeTimeZone(new Date(now.getTime() + 60 * 60 * 1000), commonTimeZones.eastern), // 1 hour later
-        start: dateToDateTimeTimeZone(now, commonTimeZones.eastern),
-
-        body: {
-          content: `This is the body of Test Event #${transactionIndex + 1}`,
-          contentType: 'text'
-        },
-
-        subject: `Test Event #${transactionIndex + 1}`
-      })
+      events.push(
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion
+        new MsGraphEventBuilder()
+          .withTransactionId(`test-transaction-id-${transactionIndex}`)
+          .withStartDate(startDate, commonTimeZones.eastern)
+          .withEndDate(endDate, commonTimeZones.eastern)
+          .withSubject(`Test Event #${transactionIndex + 1}`)
+          .addCategory('Orange category')
+          .addCategory(`Category #${transactionIndex + 1}`)
+          .build() as MsGraphSyncEvent
+      )
     }
 
     await api.syncEvents({

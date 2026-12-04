@@ -309,7 +309,10 @@ export default class MsGraphMailApi {
             const fullTransactionId = `${options.transactionIdPrefix ?? ''}${event.transactionId}`;
             if (existingEventTransactionIds.has(fullTransactionId)) {
                 event.id = existingEventTransactionIds.get(fullTransactionId);
-                const updateEvent = { ...event, transactionId: undefined };
+                const updateEvent = {
+                    ...event,
+                    transactionId: undefined
+                };
                 // Update existing event
                 if (options.calendarId === undefined) {
                     await this.updateEvent(event.id, updateEvent);

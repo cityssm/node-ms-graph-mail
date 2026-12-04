@@ -12,7 +12,7 @@ export const commonTimeZones = {
   india: 'Asia/Kolkata',
   japan: 'Asia/Tokyo',
   australia: 'Australia/Sydney'
-}
+} as const
 
 
 export function dateToDateTimeTimeZone(

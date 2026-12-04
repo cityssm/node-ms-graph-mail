@@ -11,7 +11,8 @@ import type {
   MsGraphCalendar,
   MsGraphCreatableEvent,
   MsGraphEvent,
-  MsGraphSyncEvent
+  MsGraphSyncEvent,
+  MsGraphUpdatableEvent
 } from './calendar/calendar.types.js'
 import { wellKnownFolderNames } from './mail/mail.helpers.js'
 import type {
@@ -458,7 +459,10 @@ export default class MsGraphMailApi {
       if (existingEventTransactionIds.has(fullTransactionId)) {
         event.id = existingEventTransactionIds.get(fullTransactionId)!
 
-        const updateEvent = { ...event, transactionId: undefined }
+        const updateEvent: MsGraphCreatableEvent = {
+          ...event,
+          transactionId: undefined
+        }
 
         // Update existing event
         if (options.calendarId === undefined) {
@@ -509,7 +513,7 @@ export default class MsGraphMailApi {
    */
   async updateEvent(
     eventId: string,
-    event: Partial<Omit<MsGraphEvent, 'id' | 'transactionId'>>
+    event: MsGraphUpdatableEvent
   ): Promise<MsGraphEvent> {
     const response = await this.#client
       .api(`${this.#apiUrlRoot}/events/${eventId}`)
@@ -530,7 +534,7 @@ export default class MsGraphMailApi {
   async updateEventOnCalendar(
     calendarId: string,
     eventId: string,
-    event: Partial<Omit<MsGraphEvent, 'id' | 'transactionId'>>
+    event: MsGraphUpdatableEvent
   ): Promise<MsGraphEvent> {
     const response = await this.#client
       .api(`${this.#apiUrlRoot}/calendars/${calendarId}/events/${eventId}`)
@@ -581,11 +585,15 @@ export type {
   MsGraphCalendar,
   MsGraphCalendarColor,
   MsGraphCalendarOnlineMeetingProvider,
+  MsGraphCreatableEvent,
   MsGraphEvent,
   MsGraphEventAttendee,
   MsGraphEventDayOfWeek,
+  MsGraphEventImportance,
   MsGraphEventLocation,
-  MsGraphEventResponseStatus
+  MsGraphEventResponseStatus,
+  MsGraphSyncEvent,
+  MsGraphUpdatableEvent
 } from './calendar/calendar.types.js'
 
 export { default as MsGraphEventBuilder } from './calendar/event.builder.js'

@@ -1,13 +1,13 @@
 import type { MsGraphDateTimeTimeZone } from './types.js';
 export declare const commonTimeZones: {
-    utc: string;
-    central: string;
-    eastern: string;
-    mountain: string;
-    pacific: string;
-    uk: string;
-    india: string;
-    japan: string;
-    australia: string;
+    readonly utc: "UTC";
+    readonly central: "America/Chicago";
+    readonly eastern: "America/Toronto";
+    readonly mountain: "America/Denver";
+    readonly pacific: "America/Los_Angeles";
+    readonly uk: "Europe/London";
+    readonly india: "Asia/Kolkata";
+    readonly japan: "Asia/Tokyo";
+    readonly australia: "Australia/Sydney";
 };
 export declare function dateToDateTimeTimeZone(date: Date, timeZone?: string): MsGraphDateTimeTimeZone;
