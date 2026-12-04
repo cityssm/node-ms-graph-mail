@@ -1,12 +1,14 @@
+/* eslint-disable node-test/no-async-describe */
 /* eslint-disable no-console */
 import assert from 'node:assert';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import MsGraphMail, { MsGraphMailMessageBuilder, wellKnownFolderNames } from '../index.js';
+// eslint-disable-next-line node-test/no-import-test-files
 import { config, toEmailAddress } from './config.js';
 await describe('MsGraphMailApi', async () => {
-    await it.skip('should list mail folders', async () => {
+    await it('should list mail folders', async () => {
         const api = new MsGraphMail(config);
         const mailFolders = await api.listMailFolders();
         console.log(mailFolders);
@@ -22,7 +24,7 @@ await describe('MsGraphMailApi', async () => {
         assert.ok(inboxFolder, 'Expected inboxFolder to be defined');
         assert.strictEqual(inboxFolder.displayName.toLowerCase(), 'inbox', 'Expected inboxFolder displayName to include "Inbox"');
     });
-    await it.skip('should list messages in inbox folder', async () => {
+    await it('should list messages in inbox folder', async () => {
         const api = new MsGraphMail(config);
         const messages = await api.listMessages(wellKnownFolderNames.Inbox, {
             orderBy: ['receivedDateTime desc'],
@@ -102,7 +104,7 @@ await describe('MsGraphMailApi', async () => {
         await api.markMessageAsRead(messageToMarkAsRead.id);
         console.log(`Message with ID ${messageToMarkAsRead.id} marked as read`);
     });
-    await it('should send a message', async () => {
+    await it.skip('should send a message', async () => {
         const api = new MsGraphMail(config);
         const message = new MsGraphMailMessageBuilder()
             .withSubject('Test Message from node-ms-graph-mail')

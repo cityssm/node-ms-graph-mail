@@ -1,10 +1,10 @@
 import type { MsGraphMailApiOptions, MsGraphMailAttachment, MsGraphMailFolder, MsGraphMailMessage, MsGraphMailSendableMessage } from './types.js';
-export interface MsGraphMailApiConfig {
+export type MsGraphMailApiConfig = {
     tenantId: string;
     clientId: string;
     clientSecret: string;
     targetUser?: string;
-}
+};
 /**
  * A class for interacting with the Microsoft Graph Mail API,
  * providing methods to manage mail folders and messages for the authenticated user

@@ -2,25 +2,21 @@
   "name": "@cityssm/ms-graph-mail",
   "version": "0.3.1",
   "description": "Wrappers around the Microsoft Graph API to add response types to the Mail-related queries.",
-  "keywords": [
-    "microsoft-graph",
-    "microsoft-exchange",
-    "email"
-  ],
-  "homepage": "https://github.com/cityssm/node-ms-graph-mail#readme",
-  "bugs": {
-    "url": "https://github.com/cityssm/node-ms-graph-mail/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cityssm/node-ms-graph-mail.git"
-  },
   "license": "MIT",
+  "repository": "github:cityssm/node-ms-graph-mail",
   "author": "The Corporation of the City of Sault Ste. Marie",
-  "sideEffects": false,
   "type": "module",
   "exports": {
     ".": "./index.js"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --test test/test.js",
+    "test": "node --test test/test.js",
+    "test:ssm": "node --test test/ssm.test.js"
   },
   "files": [
     "helpers.*",
@@ -28,11 +24,11 @@
     "messageBuilder.*",
     "types.*"
   ],
-  "scripts": {
-    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --test test/test.js",
-    "test": "node --test test/test.js",
-    "test:ssm": "node --test test/ssm.test.js"
-  },
+  "keywords": [
+    "microsoft-graph",
+    "microsoft-exchange",
+    "email"
+  ],
   "dependencies": {
     "@azure/identity": "^4.14.1",
     "@microsoft/microsoft-graph-client": "^3.1.0",

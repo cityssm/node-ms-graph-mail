@@ -14,7 +14,7 @@ import type {
   MsGraphMailSendableMessage
 } from './types.js'
 
-export interface MsGraphMailApiConfig {
+export type MsGraphMailApiConfig = {
   tenantId: string
 
   clientId: string
@@ -75,7 +75,7 @@ export default class MsGraphMailApi {
    * @throws {Error} Will throw an error if the Archive folder is not found or if the API request fails.
    */
   async archiveMessage(messageId: string): Promise<MsGraphMailMessage> {
-    return await this.moveMessage(messageId, wellKnownFolderNames.Archive)
+    return this.moveMessage(messageId, wellKnownFolderNames.Archive)
   }
 
   /**
@@ -316,7 +316,7 @@ export default class MsGraphMailApi {
           ? options.filter
           : buildQuery({ filter: options.filter }).slice(9) // Remove leading '$filter='
 
-      // eslint-disable-next-line unicorn/no-array-callback-reference
+      // eslint-disable-next-line unicorn/no-unused-builtin-method-return
       api.filter(filterString)
     }
 

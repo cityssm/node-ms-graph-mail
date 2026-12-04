@@ -51,10 +51,10 @@ export default class MsGraphMailMessageBuilder {
 
   addAttachmentFromFileBuffer(
     name: string,
-    file: Buffer,
+    file: Uint8Array,
     contentType?: string
   ): this {
-    const contentBytes = file.toString('base64')
+    const contentBytes = file.toString()
     return this.addAttachmentFromBytes(name, contentBytes, contentType)
   }
 
@@ -63,7 +63,6 @@ export default class MsGraphMailMessageBuilder {
     filePath: string,
     contentType?: string
   ): this {
-    // eslint-disable-next-line security/detect-non-literal-fs-filename
     const contentBytes = fs.readFileSync(filePath).toString('base64')
     return this.addAttachmentFromBytes(name, contentBytes, contentType)
   }
@@ -73,11 +72,11 @@ export default class MsGraphMailMessageBuilder {
       return this
     }
 
-    if (typeof emailAddress === 'string') {
-      this.#bccRecipients.add({ emailAddress: { address: emailAddress } })
-    } else {
-      this.#bccRecipients.add({ emailAddress })
-    }
+    this.#bccRecipients.add(
+      typeof emailAddress === 'string'
+        ? { emailAddress: { address: emailAddress } }
+        : { emailAddress }
+    )
 
     return this
   }
@@ -97,11 +96,11 @@ export default class MsGraphMailMessageBuilder {
       return this
     }
 
-    if (typeof emailAddress === 'string') {
-      this.#ccRecipients.add({ emailAddress: { address: emailAddress } })
-    } else {
-      this.#ccRecipients.add({ emailAddress })
-    }
+    this.#ccRecipients.add(
+      typeof emailAddress === 'string'
+        ? { emailAddress: { address: emailAddress } }
+        : { emailAddress }
+    )
 
     return this
   }
@@ -121,11 +120,11 @@ export default class MsGraphMailMessageBuilder {
       return this
     }
 
-    if (typeof emailAddress === 'string') {
-      this.#toRecipients.add({ emailAddress: { address: emailAddress } })
-    } else {
-      this.#toRecipients.add({ emailAddress })
-    }
+    this.#toRecipients.add(
+      typeof emailAddress === 'string'
+        ? { emailAddress: { address: emailAddress } }
+        : { emailAddress }
+    )
 
     return this
   }

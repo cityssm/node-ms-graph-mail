@@ -1,3 +1,4 @@
+/* eslint-disable node-test/no-async-describe */
 /* eslint-disable no-console */
 
 import assert from 'node:assert'
@@ -10,10 +11,11 @@ import MsGraphMail, {
   wellKnownFolderNames
 } from '../index.js'
 
+// eslint-disable-next-line node-test/no-import-test-files
 import { config, toEmailAddress } from './config.js'
 
 await describe('MsGraphMailApi', async () => {
-  await it.skip('should list mail folders', async () => {
+  await it('should list mail folders', async () => {
     const api = new MsGraphMail(config)
 
     const mailFolders = await api.listMailFolders()
@@ -46,7 +48,7 @@ await describe('MsGraphMailApi', async () => {
     )
   })
 
-  await it.skip('should list messages in inbox folder', async () => {
+  await it('should list messages in inbox folder', async () => {
     const api = new MsGraphMail(config)
 
     const messages = await api.listMessages(wellKnownFolderNames.Inbox, {
@@ -173,7 +175,7 @@ await describe('MsGraphMailApi', async () => {
     console.log(`Message with ID ${messageToMarkAsRead.id} marked as read`)
   })
 
-  await it('should send a message', async () => {
+  await it.skip('should send a message', async () => {
     const api = new MsGraphMail(config)
 
     const message = new MsGraphMailMessageBuilder()

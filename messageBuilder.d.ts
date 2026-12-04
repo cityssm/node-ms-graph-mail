@@ -2,7 +2,7 @@ import type { MsGraphMailEmailAddress, MsGraphMailSendableMessage } from './type
 export default class MsGraphMailMessageBuilder {
     #private;
     addAttachmentFromBytes(name: string, contentBytes: string, contentType?: string): this;
-    addAttachmentFromFileBuffer(name: string, file: Buffer, contentType?: string): this;
+    addAttachmentFromFileBuffer(name: string, file: Uint8Array, contentType?: string): this;
     addAttachmentFromFilePath(name: string, filePath: string, contentType?: string): this;
     addBccRecipient(emailAddress: MsGraphMailEmailAddress | string): this;
     addBccRecipients(emailAddresses: Array<MsGraphMailEmailAddress | string>): this;

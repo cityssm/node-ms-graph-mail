@@ -47,7 +47,7 @@ export default class MsGraphMailApi {
      * @throws {Error} Will throw an error if the Archive folder is not found or if the API request fails.
      */
     async archiveMessage(messageId) {
-        return await this.moveMessage(messageId, wellKnownFolderNames.Archive);
+        return this.moveMessage(messageId, wellKnownFolderNames.Archive);
     }
     /**
      * Retrieves the Archive folder for the authenticated user or the specified target user.
@@ -209,7 +209,7 @@ export default class MsGraphMailApi {
             const filterString = typeof options.filter === 'string'
                 ? options.filter
                 : buildQuery({ filter: options.filter }).slice(9); // Remove leading '$filter='
-            // eslint-disable-next-line unicorn/no-array-callback-reference
+            // eslint-disable-next-line unicorn/no-unused-builtin-method-return
             api.filter(filterString);
         }
         if (options.orderBy !== undefined) {

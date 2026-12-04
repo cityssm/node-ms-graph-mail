@@ -25,11 +25,10 @@ export default class MsGraphMailMessageBuilder {
         return this;
     }
     addAttachmentFromFileBuffer(name, file, contentType) {
-        const contentBytes = file.toString('base64');
+        const contentBytes = file.toString();
         return this.addAttachmentFromBytes(name, contentBytes, contentType);
     }
     addAttachmentFromFilePath(name, filePath, contentType) {
-        // eslint-disable-next-line security/detect-non-literal-fs-filename
         const contentBytes = fs.readFileSync(filePath).toString('base64');
         return this.addAttachmentFromBytes(name, contentBytes, contentType);
     }
@@ -37,12 +36,9 @@ export default class MsGraphMailMessageBuilder {
         if (hasEmailAddress(this.#bccRecipients, emailAddress)) {
             return this;
         }
-        if (typeof emailAddress === 'string') {
-            this.#bccRecipients.add({ emailAddress: { address: emailAddress } });
-        }
-        else {
-            this.#bccRecipients.add({ emailAddress });
-        }
+        this.#bccRecipients.add(typeof emailAddress === 'string'
+            ? { emailAddress: { address: emailAddress } }
+            : { emailAddress });
         return this;
     }
     addBccRecipients(emailAddresses) {
@@ -55,12 +51,9 @@ export default class MsGraphMailMessageBuilder {
         if (hasEmailAddress(this.#ccRecipients, emailAddress)) {
             return this;
         }
-        if (typeof emailAddress === 'string') {
-            this.#ccRecipients.add({ emailAddress: { address: emailAddress } });
-        }
-        else {
-            this.#ccRecipients.add({ emailAddress });
-        }
+        this.#ccRecipients.add(typeof emailAddress === 'string'
+            ? { emailAddress: { address: emailAddress } }
+            : { emailAddress });
         return this;
     }
     addCcRecipients(emailAddresses) {
@@ -73,12 +66,9 @@ export default class MsGraphMailMessageBuilder {
         if (hasEmailAddress(this.#toRecipients, emailAddress)) {
             return this;
         }
-        if (typeof emailAddress === 'string') {
-            this.#toRecipients.add({ emailAddress: { address: emailAddress } });
-        }
-        else {
-            this.#toRecipients.add({ emailAddress });
-        }
+        this.#toRecipients.add(typeof emailAddress === 'string'
+            ? { emailAddress: { address: emailAddress } }
+            : { emailAddress });
         return this;
     }
     addToRecipients(emailAddresses) {
