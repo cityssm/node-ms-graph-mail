@@ -27,8 +27,21 @@ export default class MsGraphMailApi {
      * @throws {Error} Will throw an error if the Archive folder is not found or if the API request fails.
      */
     archiveMessage(messageId: string): Promise<MsGraphMailMessage>;
+    /**
+     * Creates an event on the default calendar.
+     * @param event - The event object to create.
+     * @returns A promise that resolves to the created event object.
+     * @throws {Error} Will throw an error if the API request fails.
+     */
     createEvent(event: MsGraphCreatableEvent): Promise<MsGraphEvent>;
-    createEventOnCalendar(calendarId: string, event: MsGraphCreatableEvent): Promise<MsGraphEvent>;
+    /**
+     * Creates an event on a specific calendar. If the calendar ID is undefined, the event will be created on the default calendar.
+     * @param calendarId - The ID of the calendar on which to create the event. If undefined, the default calendar will be used.
+     * @param event - The event object to create.
+     * @returns A promise that resolves to the created event object.
+     * @throws {Error} Will throw an error if the API request fails.
+     */
+    createEventOnCalendar(calendarId: string | undefined, event: MsGraphCreatableEvent): Promise<MsGraphEvent>;
     /**
      * Deletes an event permanently by its ID.
      * @param eventId - The ID of the event to permanently delete.
@@ -44,11 +57,11 @@ export default class MsGraphMailApi {
     deleteEvent(eventId: string): Promise<void>;
     /**
      * Deletes an event on a specific calendar by its ID. This operation only moves the event to the Deleted Items folder.
-     * @param calendarId - The ID of the calendar containing the event.
+     * @param calendarId - The ID of the calendar containing the event. If undefined, the default calendar will be used.
      * @param eventId - The ID of the event to delete.
      * @throws {Error} Will throw an error if the API request fails.
      */
-    deleteEventOnCalendar(calendarId: string, eventId: string): Promise<void>;
+    deleteEventOnCalendar(calendarId: string | undefined, eventId: string): Promise<void>;
     /**
      * Retrieves the Archive folder for the authenticated user or the specified target user.
      * If the Archive folder does not exist, an error will be thrown.
@@ -107,13 +120,13 @@ export default class MsGraphMailApi {
     listEvents(queryOptions?: MsGraphOdataQueryOptions<Omit<MsGraphEvent, 'recurrence' | 'transactionId'>>): Promise<MsGraphEvent[]>;
     /**
      * Retrieves a list of events for the authenticated user or the specified target user within a specific calendar.
-     * @param calendarId - The ID of the calendar for which to retrieve events.
+     * @param calendarId - The ID of the calendar for which to retrieve events. If undefined, the default calendar will be used.
      * @param queryOptions - (Optional) An object containing options for the API request, such as which fields to select.
      * @returns A promise that resolves to an array of event objects.
      * @see {@link https://learn.microsoft.com/en-us/graph/api/user-list-events?view=graph-rest-1.0&tabs=http}
      * @throws {Error} Will throw an error if the API request fails or if the response is not in the expected format.
      */
-    listEventsOnCalendar(calendarId: string, queryOptions?: MsGraphOdataQueryOptions<Omit<MsGraphEvent, 'recurrence' | 'transactionId'>>): Promise<MsGraphEvent[]>;
+    listEventsOnCalendar(calendarId: string | undefined, queryOptions?: MsGraphOdataQueryOptions<Omit<MsGraphEvent, 'recurrence' | 'transactionId'>>): Promise<MsGraphEvent[]>;
     /**
      * Retrieves a list of mail folders for the authenticated user or the specified target user.
      * @param queryOptions - (Optional) An object containing options for the API request, such as which fields to select.
@@ -197,13 +210,13 @@ export default class MsGraphMailApi {
     /**
      * Updates an existing event with the specified properties.
      * @see {@link https://learn.microsoft.com/en-us/graph/api/event-update?view=graph-rest-1.0}
-     * @param calendarId - The ID of the calendar containing the event.
+     * @param calendarId - The ID of the calendar containing the event. If undefined, the default calendar will be used.
      * @param eventId - The ID of the event to update.
      * @param event - The event object containing the updated properties.
      * @returns A promise that resolves to the updated event object.
      * @throws {Error} Will throw an error if the API request fails or if the response is not in the expected format.
      */
-    updateEventOnCalendar(calendarId: string, eventId: string, event: MsGraphUpdatableEvent): Promise<MsGraphEvent>;
+    updateEventOnCalendar(calendarId: string | undefined, eventId: string, event: MsGraphUpdatableEvent): Promise<MsGraphEvent>;
 }
 export type { MsGraphCalendar, MsGraphCalendarColor, MsGraphCalendarOnlineMeetingProvider, MsGraphCreatableEvent, MsGraphEvent, MsGraphEventAttendee, MsGraphEventDayOfWeek, MsGraphEventImportance, MsGraphEventLocation, MsGraphEventResponseStatus, MsGraphSyncEvent, MsGraphUpdatableEvent } from './calendar/calendar.types.js';
 export { default as MsGraphEventBuilder } from './calendar/event.builder.js';

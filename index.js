@@ -51,13 +51,29 @@ export default class MsGraphMailApi {
     async archiveMessage(messageId) {
         return this.moveMessage(messageId, wellKnownFolderNames.Archive);
     }
+    /**
+     * Creates an event on the default calendar.
+     * @param event - The event object to create.
+     * @returns A promise that resolves to the created event object.
+     * @throws {Error} Will throw an error if the API request fails.
+     */
     async createEvent(event) {
         const response = await this.#client
             .api(`${this.#apiUrlRoot}/events`)
             .post(event);
         return response;
     }
+    /**
+     * Creates an event on a specific calendar. If the calendar ID is undefined, the event will be created on the default calendar.
+     * @param calendarId - The ID of the calendar on which to create the event. If undefined, the default calendar will be used.
+     * @param event - The event object to create.
+     * @returns A promise that resolves to the created event object.
+     * @throws {Error} Will throw an error if the API request fails.
+     */
     async createEventOnCalendar(calendarId, event) {
+        if (calendarId === undefined) {
+            return this.createEvent(event);
+        }
         const response = await this.#client
             .api(`${this.#apiUrlRoot}/calendars/${calendarId}/events`)
             .post(event);
@@ -84,11 +100,14 @@ export default class MsGraphMailApi {
     }
     /**
      * Deletes an event on a specific calendar by its ID. This operation only moves the event to the Deleted Items folder.
-     * @param calendarId - The ID of the calendar containing the event.
+     * @param calendarId - The ID of the calendar containing the event. If undefined, the default calendar will be used.
      * @param eventId - The ID of the event to delete.
      * @throws {Error} Will throw an error if the API request fails.
      */
     async deleteEventOnCalendar(calendarId, eventId) {
+        if (calendarId === undefined) {
+            return this.deleteEvent(eventId);
+        }
         await this.#client
             .api(`${this.#apiUrlRoot}/calendars/${calendarId}/events/${eventId}`)
             .delete();
@@ -202,13 +221,16 @@ export default class MsGraphMailApi {
     }
     /**
      * Retrieves a list of events for the authenticated user or the specified target user within a specific calendar.
-     * @param calendarId - The ID of the calendar for which to retrieve events.
+     * @param calendarId - The ID of the calendar for which to retrieve events. If undefined, the default calendar will be used.
      * @param queryOptions - (Optional) An object containing options for the API request, such as which fields to select.
      * @returns A promise that resolves to an array of event objects.
      * @see {@link https://learn.microsoft.com/en-us/graph/api/user-list-events?view=graph-rest-1.0&tabs=http}
      * @throws {Error} Will throw an error if the API request fails or if the response is not in the expected format.
      */
     async listEventsOnCalendar(calendarId, queryOptions) {
+        if (calendarId === undefined) {
+            return this.listEvents(queryOptions);
+        }
         return (await this.#callGetApi(`/calendars/${calendarId}/events`, queryOptions));
     }
     /**
@@ -295,9 +317,7 @@ export default class MsGraphMailApi {
          * Get all existing events from the specified calendar,
          * starting with the transaction ID prefix if provided.
          */
-        const existingEvents = options.calendarId === undefined
-            ? await this.listEvents()
-            : await this.listEventsOnCalendar(options.calendarId);
+        const existingEvents = await this.listEventsOnCalendar(options.calendarId);
         const existingEventTransactionIds = new Map();
         for (const event of existingEvents) {
             existingEventTransactionIds.set(event.transactionId ?? '', event.id);
@@ -314,20 +334,9 @@ export default class MsGraphMailApi {
                     transactionId: undefined
                 };
                 // Update existing event
-                if (options.calendarId === undefined) {
-                    await this.updateEvent(event.id, updateEvent);
-                }
-                else {
-                    await this.updateEventOnCalendar(options.calendarId, event.id, updateEvent);
-                }
+                await this.updateEventOnCalendar(options.calendarId, event.id, updateEvent);
                 // Remove the event from the map to keep track of which events have been processed
                 existingEventTransactionIds.delete(fullTransactionId);
-            }
-            else if (options.calendarId === undefined) {
-                await this.createEvent({
-                    ...event,
-                    transactionId: fullTransactionId
-                });
             }
             else {
                 await this.createEventOnCalendar(options.calendarId, {
@@ -365,13 +374,16 @@ export default class MsGraphMailApi {
     /**
      * Updates an existing event with the specified properties.
      * @see {@link https://learn.microsoft.com/en-us/graph/api/event-update?view=graph-rest-1.0}
-     * @param calendarId - The ID of the calendar containing the event.
+     * @param calendarId - The ID of the calendar containing the event. If undefined, the default calendar will be used.
      * @param eventId - The ID of the event to update.
      * @param event - The event object containing the updated properties.
      * @returns A promise that resolves to the updated event object.
      * @throws {Error} Will throw an error if the API request fails or if the response is not in the expected format.
      */
     async updateEventOnCalendar(calendarId, eventId, event) {
+        if (calendarId === undefined) {
+            return this.updateEvent(eventId, event);
+        }
         const response = await this.#client
             .api(`${this.#apiUrlRoot}/calendars/${calendarId}/events/${eventId}`)
             .patch(event);
