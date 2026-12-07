@@ -1,6 +1,6 @@
 {
   "name": "@cityssm/ms-graph-mail",
-  "version": "0.3.1",
+  "version": "1.0.0-beta",
   "description": "Wrappers around the Microsoft Graph API to add response types to the Mail, Calendar, and Event related queries.",
   "license": "MIT",
   "repository": "github:cityssm/node-ms-graph-mail",
