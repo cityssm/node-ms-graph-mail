@@ -160,3 +160,7 @@ async function listEventsOnCalendar(
 [**ShiftLog**](https://github.com/cityssm/shiftLog/)<br />
 A work management system with work order recording, shift activity logging,
 and timesheet tracking.
+
+[**Sunrise CMS**](https://github.com/cityssm/sunrise-cms)<br />
+A completely free, open source, web-based application to assist cemetery managers
+with managing their cemetery records.
