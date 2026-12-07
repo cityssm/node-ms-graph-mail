@@ -3,6 +3,8 @@
 /* eslint-disable max-lines */
 /* eslint-disable no-await-in-loop */
 
+import { debuglog } from 'node:util'
+
 import { ClientSecretCredential } from '@azure/identity'
 import { Client } from '@microsoft/microsoft-graph-client'
 import OdataQuery from 'odata-query'
@@ -14,6 +16,7 @@ import type {
   MsGraphSyncEvent,
   MsGraphUpdatableEvent
 } from './calendar/calendar.types.js'
+import { DEBUG_NAMESPACE } from './debug.config.js'
 import { wellKnownFolderNames } from './mail/mail.helpers.js'
 import type {
   MsGraphMailAttachment,
@@ -22,6 +25,8 @@ import type {
   MsGraphMailSendableMessage
 } from './mail/mail.types.js'
 import type { MsGraphMailApiConfig, MsGraphOdataQueryOptions } from './types.js'
+
+const debug = debuglog(`${DEBUG_NAMESPACE}:index`)
 
 const buildQuery = OdataQuery as unknown as typeof OdataQuery.default
 
@@ -468,8 +473,12 @@ export default class MsGraphMailApi {
     const existingEventTransactionIds = new Map<string, string>()
 
     for (const event of existingEvents) {
-      existingEventTransactionIds.set(event.transactionId ?? '', event.id)
+      if (event.transactionId?.startsWith(options.transactionIdPrefix ?? '')) {
+        existingEventTransactionIds.set(event.transactionId, event.id)
+      }
     }
+
+    debug('Existing event transaction IDs:', existingEventTransactionIds)
 
     /*
      * Loop through the events to be synced and determine which ones need to be created or updated.
@@ -479,7 +488,9 @@ export default class MsGraphMailApi {
       const fullTransactionId = `${options.transactionIdPrefix ?? ''}${event.transactionId}`
 
       if (existingEventTransactionIds.has(fullTransactionId)) {
-        event.id = existingEventTransactionIds.get(fullTransactionId)!
+        const eventId = existingEventTransactionIds.get(fullTransactionId) as string
+
+        event.id = eventId
 
         const updateEvent: MsGraphCreatableEvent = {
           ...event,
@@ -490,7 +501,7 @@ export default class MsGraphMailApi {
 
         await this.updateEventOnCalendar(
           options.calendarId,
-          event.id,
+          eventId,
           updateEvent
         )
 
@@ -588,6 +599,8 @@ export default class MsGraphMailApi {
     if (queryOptions.top !== undefined) {
       api.top(queryOptions.top)
     }
+
+    debug(`Calling GET API: ${endpoint} with query options:`, queryOptions)
 
     const response = (await api.get()) as { value: T[] }
 

@@ -2,10 +2,13 @@
 /* eslint-disable @typescript-eslint/no-unsafe-type-assertion */
 /* eslint-disable max-lines */
 /* eslint-disable no-await-in-loop */
+import { debuglog } from 'node:util';
 import { ClientSecretCredential } from '@azure/identity';
 import { Client } from '@microsoft/microsoft-graph-client';
 import OdataQuery from 'odata-query';
+import { DEBUG_NAMESPACE } from './debug.config.js';
 import { wellKnownFolderNames } from './mail/mail.helpers.js';
+const debug = debuglog(`${DEBUG_NAMESPACE}:index`);
 const buildQuery = OdataQuery;
 /**
  * A class for interacting with the Microsoft Graph Mail API,
@@ -320,21 +323,25 @@ export default class MsGraphMailApi {
         const existingEvents = await this.listEventsOnCalendar(options.calendarId);
         const existingEventTransactionIds = new Map();
         for (const event of existingEvents) {
-            existingEventTransactionIds.set(event.transactionId ?? '', event.id);
+            if (event.transactionId?.startsWith(options.transactionIdPrefix ?? '')) {
+                existingEventTransactionIds.set(event.transactionId, event.id);
+            }
         }
+        debug('Existing event transaction IDs:', existingEventTransactionIds);
         /*
          * Loop through the events to be synced and determine which ones need to be created or updated.
          */
         for (const event of options.events) {
             const fullTransactionId = `${options.transactionIdPrefix ?? ''}${event.transactionId}`;
             if (existingEventTransactionIds.has(fullTransactionId)) {
-                event.id = existingEventTransactionIds.get(fullTransactionId);
+                const eventId = existingEventTransactionIds.get(fullTransactionId);
+                event.id = eventId;
                 const updateEvent = {
                     ...event,
                     transactionId: undefined
                 };
                 // Update existing event
-                await this.updateEventOnCalendar(options.calendarId, event.id, updateEvent);
+                await this.updateEventOnCalendar(options.calendarId, eventId, updateEvent);
                 // Remove the event from the map to keep track of which events have been processed
                 existingEventTransactionIds.delete(fullTransactionId);
             }
@@ -405,6 +412,7 @@ export default class MsGraphMailApi {
         if (queryOptions.top !== undefined) {
             api.top(queryOptions.top);
         }
+        debug(`Calling GET API: ${endpoint} with query options:`, queryOptions);
         const response = (await api.get());
         return response.value;
     }

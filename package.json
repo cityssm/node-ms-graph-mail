@@ -7,21 +7,23 @@
   "author": "The Corporation of the City of Sault Ste. Marie",
   "type": "module",
   "exports": {
-    ".": "./index.js"
+    ".": "./index.js",
+    "./debug": "./debug.config.js"
   },
   "sideEffects": false,
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --test test/test.js",
-    "test:calendar": "node --test test/calendar.test.js",
-    "test:mail": "node --test test/mail.test.js",
-    "test:ssm": "node --test test/ssm.test.js"
+    "coverage": "c8 --reporter=lcov --reporter=text --reporter=text-summary node --env-file .dev.env --test test/test.js",
+    "test:calendar": "node --env-file .dev.env --test test/calendar.test.js",
+    "test:mail": "node --env-file .dev.env --test test/mail.test.js",
+    "test:ssm": "node --env-file .dev.env --test test/ssm.test.js"
   },
   "files": [
     "builder.*",
     "calendar/*",
+    "debug.config.*",
     "helpers.*",
     "index.*",
     "mail/*",
