@@ -130,7 +130,7 @@ export type MsGraphCreatableEvent = Omit<Partial<MsGraphEvent>, 'location' | 'lo
     body: MsGraphEvent['body'];
     start: MsGraphEvent['start'];
     location?: Partial<MsGraphEvent['location']>;
-    locations?: Partial<MsGraphEvent['locations']>;
+    locations?: Array<Partial<MsGraphEvent['locations'][number]>>;
 };
 export type MsGraphUpdatableEvent = Omit<Partial<MsGraphCreatableEvent>, 'id' | 'transactionId'>;
 export type MsGraphSyncEvent = MsGraphCreatableEvent & {

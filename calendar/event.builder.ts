@@ -21,7 +21,7 @@ export default class MsGraphEventBuilder extends Builder {
 
   #importance: MsGraphEventImportance = 'normal'
 
-  readonly #locations: MsGraphEventLocation[] = []
+  readonly #locations: Array<Partial<MsGraphEventLocation>> = []
   #start: MsGraphDateTimeTimeZone | undefined
 
   #transactionId: string | undefined
@@ -31,12 +31,17 @@ export default class MsGraphEventBuilder extends Builder {
     return this
   }
 
+  addCategories(categories: string[]): this {
+    this.#categories.push(...categories)
+    return this
+  }
+
   addCategory(category: string): this {
     this.#categories.push(category)
     return this
   }
 
-  addLocation(location: MsGraphEventLocation): this {
+  addLocation(location: Partial<MsGraphEventLocation>): this {
     this.#locations.push(location)
     return this
   }

@@ -245,10 +245,13 @@ export type MsGraphCreatableEvent = Omit<
   start: MsGraphEvent['start']
 
   location?: Partial<MsGraphEvent['location']>
-  locations?: Partial<MsGraphEvent['locations']>
+  locations?: Array<Partial<MsGraphEvent['locations'][number]>>
 }
 
-export type MsGraphUpdatableEvent = Omit<Partial<MsGraphCreatableEvent>, 'id' | 'transactionId'>
+export type MsGraphUpdatableEvent = Omit<
+  Partial<MsGraphCreatableEvent>,
+  'id' | 'transactionId'
+>
 
 export type MsGraphSyncEvent = MsGraphCreatableEvent & {
   transactionId: NonNullable<MsGraphEvent['transactionId']>

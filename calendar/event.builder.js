@@ -13,6 +13,10 @@ export default class MsGraphEventBuilder extends Builder {
         this.#attendees.push(attendee);
         return this;
     }
+    addCategories(categories) {
+        this.#categories.push(...categories);
+        return this;
+    }
     addCategory(category) {
         this.#categories.push(category);
         return this;
