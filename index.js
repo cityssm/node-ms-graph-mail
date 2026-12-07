@@ -320,7 +320,10 @@ export default class MsGraphMailApi {
          * Get all existing events from the specified calendar,
          * starting with the transaction ID prefix if provided.
          */
-        const existingEvents = await this.listEventsOnCalendar(options.calendarId);
+        const existingEvents = await this.listEventsOnCalendar(options.calendarId, {
+            skip: 0,
+            top: Math.max(1000, Math.round(options.events.length * 1.5))
+        });
         const existingEventTransactionIds = new Map();
         for (const event of existingEvents) {
             if (event.transactionId?.startsWith(options.transactionIdPrefix ?? '')) {
