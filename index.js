@@ -71,7 +71,7 @@ export default class MsGraphMailApi {
      * @throws {Error} Will throw an error if the API request fails.
      */
     async createEventOnCalendar(calendarId, event) {
-        if (calendarId === undefined) {
+        if (calendarId === undefined || calendarId === '') {
             return this.createEvent(event);
         }
         const response = await this.#client
@@ -105,7 +105,7 @@ export default class MsGraphMailApi {
      * @throws {Error} Will throw an error if the API request fails.
      */
     async deleteEventOnCalendar(calendarId, eventId) {
-        if (calendarId === undefined) {
+        if (calendarId === undefined || calendarId === '') {
             return this.deleteEvent(eventId);
         }
         await this.#client
@@ -228,7 +228,7 @@ export default class MsGraphMailApi {
      * @throws {Error} Will throw an error if the API request fails or if the response is not in the expected format.
      */
     async listEventsOnCalendar(calendarId, queryOptions) {
-        if (calendarId === undefined) {
+        if (calendarId === undefined || calendarId === '') {
             return this.listEvents(queryOptions);
         }
         return (await this.#callGetApi(`/calendars/${calendarId}/events`, queryOptions));
@@ -349,12 +349,7 @@ export default class MsGraphMailApi {
          * Delete any remaining events that were not processed.
          */
         for (const [, eventId] of existingEventTransactionIds) {
-            if (options.calendarId === undefined) {
-                await this.deleteEvent(eventId);
-            }
-            else {
-                await this.deleteEventOnCalendar(options.calendarId, eventId);
-            }
+            await this.deleteEventOnCalendar(options.calendarId, eventId);
         }
     }
     /**
@@ -381,7 +376,7 @@ export default class MsGraphMailApi {
      * @throws {Error} Will throw an error if the API request fails or if the response is not in the expected format.
      */
     async updateEventOnCalendar(calendarId, eventId, event) {
-        if (calendarId === undefined) {
+        if (calendarId === undefined || calendarId === '') {
             return this.updateEvent(eventId, event);
         }
         const response = await this.#client

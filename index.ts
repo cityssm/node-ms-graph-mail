@@ -104,7 +104,7 @@ export default class MsGraphMailApi {
     calendarId: string | undefined,
     event: MsGraphCreatableEvent
   ): Promise<MsGraphEvent> {
-    if (calendarId === undefined) {
+    if (calendarId === undefined || calendarId === '') {
       return this.createEvent(event)
     }
 
@@ -146,7 +146,7 @@ export default class MsGraphMailApi {
     calendarId: string | undefined,
     eventId: string
   ): Promise<void> {
-    if (calendarId === undefined) {
+    if (calendarId === undefined || calendarId === '') {
       return this.deleteEvent(eventId)
     }
 
@@ -331,7 +331,7 @@ export default class MsGraphMailApi {
       Omit<MsGraphEvent, 'recurrence' | 'transactionId'>
     >
   ): Promise<MsGraphEvent[]> {
-    if (calendarId === undefined) {
+    if (calendarId === undefined || calendarId === '') {
       return this.listEvents(queryOptions)
     }
 
@@ -509,11 +509,7 @@ export default class MsGraphMailApi {
      */
 
     for (const [, eventId] of existingEventTransactionIds) {
-      if (options.calendarId === undefined) {
-        await this.deleteEvent(eventId)
-      } else {
-        await this.deleteEventOnCalendar(options.calendarId, eventId)
-      }
+      await this.deleteEventOnCalendar(options.calendarId, eventId)
     }
   }
 
@@ -550,7 +546,7 @@ export default class MsGraphMailApi {
     eventId: string,
     event: MsGraphUpdatableEvent
   ): Promise<MsGraphEvent> {
-    if (calendarId === undefined) {
+    if (calendarId === undefined || calendarId === '') {
       return this.updateEvent(eventId, event)
     }
 
