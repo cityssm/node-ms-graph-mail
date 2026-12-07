@@ -10,6 +10,7 @@ export default class MsGraphEventBuilder extends Builder {
     build(): MsGraphCreatableEvent | MsGraphSyncEvent;
     withEndDate(endDate: Date, timeZone?: string): this;
     withImportance(importance: MsGraphEventImportance): this;
+    withIsAllDay(isAllDay: boolean): this;
     withStartDate(startDate: Date, timeZone?: string): this;
     withTransactionId(transactionId: string): this;
 }

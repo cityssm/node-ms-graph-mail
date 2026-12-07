@@ -21,6 +21,8 @@ export default class MsGraphEventBuilder extends Builder {
 
   #importance: MsGraphEventImportance = 'normal'
 
+  #isAllDay = false
+
   readonly #locations: Array<Partial<MsGraphEventLocation>> = []
   #start: MsGraphDateTimeTimeZone | undefined
 
@@ -64,13 +66,14 @@ export default class MsGraphEventBuilder extends Builder {
       ...super.build(),
       allowNewTimeProposals: this.#allowNewTimeProposals,
       importance: this.#importance,
-
+      
       attendees: this.#attendees,
       categories: this.#categories,
       location: this.#locations.length > 0 ? this.#locations[0] : undefined,
       locations: this.#locations,
-
+      
       end: this.#end,
+      isAllDay: this.#isAllDay,
       start: this.#start,
 
       transactionId: this.#transactionId
@@ -87,6 +90,11 @@ export default class MsGraphEventBuilder extends Builder {
 
   withImportance(importance: MsGraphEventImportance): this {
     this.#importance = importance
+    return this
+  }
+
+  withIsAllDay(isAllDay: boolean): this {
+    this.#isAllDay = isAllDay
     return this
   }
 

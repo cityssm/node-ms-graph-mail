@@ -6,6 +6,7 @@ export default class MsGraphEventBuilder extends Builder {
     #categories = [];
     #end;
     #importance = 'normal';
+    #isAllDay = false;
     #locations = [];
     #start;
     #transactionId;
@@ -45,6 +46,7 @@ export default class MsGraphEventBuilder extends Builder {
             location: this.#locations.length > 0 ? this.#locations[0] : undefined,
             locations: this.#locations,
             end: this.#end,
+            isAllDay: this.#isAllDay,
             start: this.#start,
             transactionId: this.#transactionId
         };
@@ -56,6 +58,10 @@ export default class MsGraphEventBuilder extends Builder {
     }
     withImportance(importance) {
         this.#importance = importance;
+        return this;
+    }
+    withIsAllDay(isAllDay) {
+        this.#isAllDay = isAllDay;
         return this;
     }
     withStartDate(startDate, timeZone) {
