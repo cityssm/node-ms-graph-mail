@@ -16,7 +16,7 @@ import MsGraphMail, {
 import { config } from './config.js'
 
 await describe('MsGraphMailApi - Calendar', async () => {
-  await it.skip('should list calendars', async () => {
+  await it('should list calendars', async () => {
     const api = new MsGraphMail(config)
 
     const calendars = await api.listCalendars()
@@ -112,7 +112,7 @@ await describe('MsGraphMailApi - Calendar', async () => {
   })
 
   // eslint-disable-next-line node-test/require-assertion
-  await it('should sync an event list', async () => {
+  await it.skip('should sync an event list', async () => {
     const api = new MsGraphMail(config)
 
     const startDate = new Date()

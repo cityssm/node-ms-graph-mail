@@ -316,6 +316,10 @@ export default class MsGraphMailApi {
      * @throws {Error} Will throw an error if any of the create, update, or delete operations fail.
      */
     async syncEvents(options) {
+        debug('Syncing events with options:', {
+            calendarId: options.calendarId,
+            transactionIdPrefix: options.transactionIdPrefix
+        });
         /*
          * Get all existing events from the specified calendar,
          * starting with the transaction ID prefix if provided.
@@ -358,6 +362,7 @@ export default class MsGraphMailApi {
         /*
          * Delete any remaining events that were not processed.
          */
+        debug(`Deleting ${existingEventTransactionIds.size} remaining events.`);
         for (const [, eventId] of existingEventTransactionIds) {
             await this.deleteEventOnCalendar(options.calendarId, eventId);
         }

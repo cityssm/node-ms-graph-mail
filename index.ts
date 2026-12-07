@@ -463,12 +463,20 @@ export default class MsGraphMailApi {
 
     events: MsGraphSyncEvent[]
   }): Promise<void> {
+    debug('Syncing events with options:', {
+      calendarId: options.calendarId,
+      transactionIdPrefix: options.transactionIdPrefix
+    })
+
     /*
      * Get all existing events from the specified calendar,
      * starting with the transaction ID prefix if provided.
      */
 
-    const existingEvents = await this.listEventsOnCalendar(options.calendarId)
+    const existingEvents = await this.listEventsOnCalendar(options.calendarId, {
+      skip: 0,
+      top: Math.max(1000, Math.round(options.events.length * 1.5))
+    })
 
     const existingEventTransactionIds = new Map<string, string>()
 
@@ -518,6 +526,8 @@ export default class MsGraphMailApi {
     /*
      * Delete any remaining events that were not processed.
      */
+
+    debug(`Deleting ${existingEventTransactionIds.size} remaining events.`)
 
     for (const [, eventId] of existingEventTransactionIds) {
       await this.deleteEventOnCalendar(options.calendarId, eventId)

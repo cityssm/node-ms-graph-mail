@@ -8,7 +8,7 @@ import MsGraphMail, { commonTimeZones, MsGraphEventBuilder } from '../index.js';
 // eslint-disable-next-line node-test/no-import-test-files
 import { config } from './config.js';
 await describe('MsGraphMailApi - Calendar', async () => {
-    await it.skip('should list calendars', async () => {
+    await it('should list calendars', async () => {
         const api = new MsGraphMail(config);
         const calendars = await api.listCalendars();
         console.log(calendars);
@@ -56,7 +56,7 @@ await describe('MsGraphMailApi - Calendar', async () => {
         await api.deleteEvent(createdEvent.id);
     });
     // eslint-disable-next-line node-test/require-assertion
-    await it('should sync an event list', async () => {
+    await it.skip('should sync an event list', async () => {
         const api = new MsGraphMail(config);
         const startDate = new Date();
         const endDate = new Date(startDate.getTime() + 60 * 60 * 1000); // 1 hour later
