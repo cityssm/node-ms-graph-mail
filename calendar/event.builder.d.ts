@@ -8,9 +8,9 @@ export default class MsGraphEventBuilder extends Builder {
     addLocation(location: Partial<MsGraphEventLocation>): this;
     allowNewTimeProposals(allow: boolean): this;
     build(): MsGraphCreatableEvent | MsGraphSyncEvent;
+    isAllDay(isAllDay: boolean): this;
     withEndDate(endDate: Date, timeZone?: string): this;
     withImportance(importance: MsGraphEventImportance): this;
-    withIsAllDay(isAllDay: boolean): this;
     withStartDate(startDate: Date, timeZone?: string): this;
     withTransactionId(transactionId: string): this;
 }

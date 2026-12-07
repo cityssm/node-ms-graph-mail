@@ -52,16 +52,16 @@ export default class MsGraphEventBuilder extends Builder {
         };
         return event;
     }
+    isAllDay(isAllDay) {
+        this.#isAllDay = isAllDay;
+        return this;
+    }
     withEndDate(endDate, timeZone) {
         this.#end = dateToDateTimeTimeZone(endDate, timeZone);
         return this;
     }
     withImportance(importance) {
         this.#importance = importance;
-        return this;
-    }
-    withIsAllDay(isAllDay) {
-        this.#isAllDay = isAllDay;
         return this;
     }
     withStartDate(startDate, timeZone) {

@@ -82,6 +82,12 @@ export default class MsGraphEventBuilder extends Builder {
     return event
   }
 
+  isAllDay(isAllDay: boolean): this {
+    this.#isAllDay = isAllDay
+
+    return this
+  }
+
   withEndDate(endDate: Date, timeZone?: string): this {
     this.#end = dateToDateTimeTimeZone(endDate, timeZone)
 
@@ -90,11 +96,6 @@ export default class MsGraphEventBuilder extends Builder {
 
   withImportance(importance: MsGraphEventImportance): this {
     this.#importance = importance
-    return this
-  }
-
-  withIsAllDay(isAllDay: boolean): this {
-    this.#isAllDay = isAllDay
     return this
   }
 
