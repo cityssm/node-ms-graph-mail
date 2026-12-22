@@ -43,7 +43,7 @@
   "devDependencies": {
     "@types/mime-types": "^3.0.1",
     "@types/node": "^26.6.11",
-    "eslint-config-cityssm": "^62.2.0",
+    "eslint-config-cityssm": "^63.1.0",
     "prettier-config-cityssm": "^3.0.1"
   }
 }
